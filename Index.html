@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>17/12/2026 — Happy Birthday ya Habibi ♡</title>
+  <style>
+    :root {
+      --bg-olive: #384433;
+      --bg-olive-deep: #2b3527;
+      --cream: #f4f1ea;
+      --cream-muted: rgba(244, 241, 234, 0.72);
+      --cream-border: rgba(244, 241, 234, 0.35);
+      --text-dark: #2f3a2b;
+      --text-dark-muted: #5a6655;
+      --shadow-soft: 0 24px 60px rgba(15, 20, 14, 0.35);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      height: 100%;
+      background-color: var(--bg-olive);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 15%, #414f3b 0%, var(--bg-olive) 55%, var(--bg-olive-deep) 100%);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      contain: strict;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: var(--cream);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: floatUp linear forwards;
+      user-select: none;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.15));
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.75) rotate(0deg);
+      }
+      12% {
+        opacity: var(--max-op, 0.45);
+      }
+      85% {
+        opacity: var(--max-op, 0.45);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift, 20px), -110vh, 0) scale(1.1) rotate(var(--rot, 18deg));
+      }
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 64px;
+    }
+
+    #lock-screen {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(43, 53, 39, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--cream-border);
+      border-radius: 28px;
+      padding: 44px 32px 40px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.6s var(--ease-smooth), transform 0.6s var(--ease-smooth);
+    }
+
+    #lock-screen.hidden-screen {
+      opacity: 0;
+      transform: translate3d(0, -18px, 0) scale(0.98);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .lock-heart {
+      font-size: 24px;
+      color: var(--cream);
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: pulseGentle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .lock-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .lock-subtitle {
+      font-size: 0.95rem;
+      color: var(--cream-muted);
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .password-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .password-field {
+      position: relative;
+      width: 100%;
+    }
+
+    .password-input {
+      width: 100%;
+      height: 54px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(244, 241, 234, 0.45);
+      background: rgba(111, 128, 146, 0.55);
+      color: var(--cream);
+      font-size: 1.15rem;
+      letter-spacing: 0.22em;
+      text-align: center;
+      padding: 0 48px;
+      outline: none;
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .password-input::-ms-reveal,
+    .password-input::-ms-clear,
+    .password-input::-webkit-credentials-auto-fill-button,
+    .password-input::-webkit-password-reveal-button {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      appearance: none !important;
+    }
+
+    .password-input::placeholder {
+      color: rgba(244, 241, 234, 0.55);
+      letter-spacing: 0.08em;
+      font-size: 0.92rem;
+    }
+
+    .password-input:focus {
+      border-color: var(--cream);
+      background: rgba(111, 128, 146, 0.72);
+      box-shadow: 0 0 0 4px rgba(244, 241, 234, 0.12);
+    }
+
+    .eye-button {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--cream-muted);
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease;
+      z-index: 2;
+    }
+
+    .eye-button:hover {
+      color: var(--cream);
+    }
+
+    #eye-slash-line {
+      opacity: 1;
+      transition: opacity 0.2s ease;
+    }
+
+    .eye-button.is-visible #eye-slash-line {
+      opacity: 0;
+    }
+
+    .unlock-btn {
+      width: 100%;
+      height: 54px;
+      border-radius: 999px;
+      border: none;
+      background: var(--cream);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      transition: transform 0.22s var(--ease-smooth), background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .unlock-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+    }
+
+    .unlock-btn:active {
+      transform: translateY(0);
+    }
+
+    .error-msg {
+      min-height: 20px;
+      font-size: 0.85rem;
+      color: #ffd2d2;
+      margin-top: 8px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .error-msg.visible {
+      opacity: 1;
+    }
+
+    @keyframes shakeHorizontal {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20%, 60% { transform: translate3d(-7px, 0, 0); }
+      40%, 80% { transform: translate3d(7px, 0, 0); }
+    }
+
+    .shake {
+      animation: shakeHorizontal 0.4s ease;
+    }
+
+    #main-content {
+      width: 100%;
+      max-width: 760px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+    }
+
+    #main-content.active {
+      display: flex;
+    }
+
+    #main-content.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .hero-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.75rem, 4.4vw, 2.65rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      text-align: center;
+      white-space: nowrap;
+      margin-bottom: 28px;
+    }
+
+    .type-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 8px, 0) scale(0.96);
+      transition: opacity 0.42s var(--ease-out-expo), transform 0.42s var(--ease-out-expo);
+    }
+
+    .type-char.shown {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .envelope-box {
+      width: 100%;
+      max-width: 500px;
+      background: var(--cream);
+      color: var(--text-dark);
+      border-radius: 26px;
+      padding: 34px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      user-select: none;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), background-color 0.3s ease;
+    }
+
+    .envelope-box:hover {
+      transform: translate3d(0, -4px, 0);
+      box-shadow: 0 28px 65px rgba(10, 14, 9, 0.42);
+    }
+
+    .envelope-box:active {
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .envelope-svg-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 16px;
+      transition: transform 0.4s var(--ease-smooth);
+    }
+
+    .envelope-box:hover .envelope-svg-wrap {
+      transform: scale(1.04);
+    }
+
+    .envelope-flap {
+      transform-origin: 60px 18px;
+      transition: transform 0.55s var(--ease-smooth);
+    }
+
+    .envelope-box.is-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .tap-label {
+      font-size: 0.95rem;
+      color: var(--text-dark-muted);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .letter-collapse {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transform: translate3d(0, -10px, 0);
+      transition:
+        grid-template-rows 0.65s var(--ease-out-expo),
+        opacity 0.55s var(--ease-smooth),
+        margin-top 0.65s var(--ease-out-expo),
+        transform 0.65s var(--ease-out-expo);
+    }
+
+    .letter-collapse.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 24px;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .letter-inner {
+      overflow: hidden;
+    }
+
+    .letter-paper {
+      background: var(--cream);
+      color: var(--text-dark);
+      border-radius: 26px;
+      padding: 38px 34px 34px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      position: relative;
+      text-align: left;
+    }
+
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .letter-date {
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dark-muted);
+      font-weight: 600;
+    }
+
+    .close-letter-btn {
+      background: rgba(47, 58, 43, 0.08);
+      color: var(--text-dark);
+      border: 1px solid rgba(47, 58, 43, 0.16);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .close-letter-btn:hover {
+      background: rgba(47, 58, 43, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .letter-greeting-cap {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    .letter-body {
+      font-size: 1.02rem;
+      line-height: 1.88;
+      color: #3a4635;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 40px;
+      unicode-bidi: isolate;
+    }
+
+    .letter-body p {
+      unicode-bidi: plaintext;
+      overflow-wrap: anywhere;
+    }
+
+    .emoji-end {
+      display: inline-block;
+      unicode-bidi: isolate;
+      margin-inline-start: 4px;
+    }
+
+    .letter-signature-cap {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      text-align: right;
+      margin-top: 26px;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-size: 0.88rem;
+      color: var(--cream-muted);
+      text-align: center;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    @media (max-width: 600px) {
+      .hero-title {
+        font-size: clamp(1.35rem, 5.4vw, 1.85rem);
+      }
+      .letter-paper {
+        padding: 28px 20px 26px;
+      }
+      .envelope-box {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <main class="page-wrapper">
+    <section id="lock-screen" aria-label="Birthday Gift Lock">
+      <div class="lock-heart" aria-hidden="true">♡</div>
+      <h1 class="lock-title">Happy 22 Birthday</h1>
+      <p class="lock-subtitle">Enter the password</p>
+
+      <form id="unlock-form" class="password-form" autocomplete="off">
+        <div class="password-field">
+          <input
+            id="password-input"
+            class="password-input"
+            type="password"
+            inputmode="numeric"
+            placeholder="••••"
+            aria-label="Password"
+            required
+          />
+          <button
+            id="toggle-password"
+            class="eye-button"
+            type="button"
+            aria-label="Show password"
+          >
+            <svg id="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+              <line id="eye-slash-line" x1="3" y1="3" x2="21" y2="21"></line>
+            </svg>
+          </button>
+        </div>
+        <button type="submit" class="unlock-btn">unlock ♡</button>
+      </form>
+      <p id="error-msg" class="error-msg" role="alert">Wrong password, try again ♡</p>
+    </section>
+
+    <section id="main-content" aria-label="Birthday Message">
+      <h1 id="hero-title" class="hero-title" aria-label="Happy Birthday ya Habibi ♡"></h1>
+
+      <div
+        id="envelope-card"
+        class="envelope-box"
+        role="button"
+        tabindex="0"
+        aria-expanded="false"
+        aria-controls="letter-collapse"
+      >
+        <div class="envelope-svg-wrap" aria-hidden="true">
+          <svg width="116" height="78" viewBox="0 0 120 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="14" width="112" height="64" rx="8" stroke="#5a6655" stroke-width="1.6" fill="#f9f7f2" />
+            <path d="M6 76L46 44M114 76L74 44" stroke="#5a6655" stroke-width="1.3" stroke-opacity="0.55" />
+            <path class="envelope-flap" d="M5 16L60 52L115 16" stroke="#5a6655" stroke-width="1.6" fill="#f4f1ea" />
+            <path d="M60 44.5C60 44.5 53.5 39.8 53.5 35.6C53.5 33.4 55.2 31.8 57.3 31.8C58.6 31.8 59.6 32.5 60 33.4C60.4 32.5 61.4 31.8 62.7 31.8C64.8 31.8 66.5 33.4 66.5 35.6C66.5 39.8 60 44.5 60 44.5Z" stroke="#384433" stroke-width="1.5" fill="none" />
+          </svg>
+        </div>
+        <p id="tap-label" class="tap-label">Open your letter</p>
+      </div>
+
+      <div id="letter-collapse" class="letter-collapse" aria-hidden="true">
+        <div class="letter-inner">
+          <article class="letter-paper">
+            <div class="letter-header">
+              <span class="letter-date">17 DECEMBER 2026</span>
+              <button id="close-letter-btn" class="close-letter-btn" type="button">
+                Close ✕
+              </button>
+            </div>
+
+            <h2 class="letter-greeting-cap">TO MY FAV PERSON,</h2>
+
+            <div class="letter-body" id="custom-message">
+              <p>ماسدج كل سنه بس بطريقة غير متوقعه شويه السنادي😂❣️
+حطيتهالك ف ويب بيدج عشان المهندس بتاعي كبر بقا وخلاص هيتخرج اهو وعيب يعني لما ابقا بدرس الكلام ده بقالي كل السنين دي ولسه معملتلكش حاجه زي كده🤨، هو عموماً لو حد شاف الماسدج هيقول م كانت بعتتها شات وخلاص بس انت اكيد عارف انت غالي عندي قد ايه وعندي استعداد اعمل عشانك ايه والله ف قولت اعملك حاجة مميزه ومتعملتش لحد قبل كده، وعشان انا عارفه كل ماسدج زي دي بتفرق معاك قد ايه ومش بيكون مجرد كلام مكتوب وخلاص بالنسبالك ولان الورق بيتمسح ويتهري مع الوقت والشاتات ممكن تتمسح بالغلط بردو قولت اعملك حاجه تفضل معاك العمر كلو وكل م تحب تشوفها تعمل سكان للكود وتقراها ف اي وقت❣️، مش قادره اصدق ان النهارده عيد ميلادك ال22 والله معرفش الايام بتجري كده ازاي انت بتكبر معايا حرفياً ودي حاجة كل م تيجي على بالي بكون سعيده جداً بيها، عرفتك وانت ف بداية شبابك كنت لسه 19 سنه لسه صغير بردو ويعتبر كنت لسه ف بداية حياتك الجامعيه كمان يدوب خلصت اولى وعرفتني ع طول واول عيد ميلاد حضرته معاك كنت لسه بتبدأ عشريناتك بردو يعني ان شاءالله كده انا معاك من اول شبابك لاخره قاعده ع قلبك كدهو🤪، الايام جرت و وصلنا لعيد ميلادك التالت عقبال الرابع والميه والمليون يارب فاكره عيد ميلادك ال فات اكنه امبارح فاكره عملنا ايه وروحنا فين واكلنا ايه كل حاجه بجد والسنه عدت اكنها شهور بسيطه خالص الوقت معاك بيجري وإحساسي اني بكبر معاك انت وبس ده بالدنيا حرفياً اول حد ف حياتي وف كل حاجة عموماً مشاركني بدايات ونهايات حاجات كتير اوي كنت معايا فالوحش قبل الحلو وعمرك م قصرت وهفضل دايماً بذكرلك ده وفاكراهولك، من عيد ميلادك ال فات لعيد ميلادك ده حصل حاجات كتيررر اتخانقنا كتير وحبينا ف بعض اكتر واستحملنا بعض ف اسوأ حالاتنا تقريباً وشجعنا بعض بردو ع حاجات كتير حلوه ودايماً كنا بناخد رأي بعض ف ابسط الحاجات اعتقد اننا وصلنا خلاص للمرحله ال بيقولو عنها الالتزام فالحب دي اعلى مراحل الحب تقريباً ال هو قررنا نحافظ على علاقتنا مهما كان ومهما حصل بينا انا وانت عارفين اننا مننفعش من غير بعض احنا بنكمل بعض حرفياً انت فرحان يبقا احنا فرحانين زعلان زعلانين مضايق مضايقين مبسوط مبسوطين والعكس اي حاجه بتحس بيها تقريباً انا كمان بقيت بحس بيها ومش انا ال بقرر اني عايزه احس بكده هو سبحان الله فجأة بيجي الاحساس ده لما بتحكيلي او تتكلم معايا مش عارفه ازاي بس ال متاكده منه ان احنا واصلين لدرجة عاليه اوي من الحب لدرجة انك لو متكلمتش حتى انا بعرف انت حاسس بايه وبكون متاكده اوي كمان ميجيش مره ولا اتنين ال فلتت مني فيهم، بتمنى نفضل كده ع طول عشان يمكن دي من اكتر الحاجات ال بتميز علاقتنا اكتر من اي اتنين تانيين فكرة اننا قريبين اوي كده وانك صاحبي قبل م تكون حبيبي، السنه ال فاتت كنت قولتلك اني هعوضلك هدية عيد ميلادك بإذن الله ف عيد ميلادك ال بعده لانها مكنتش كفايه بالنسبالي وكنت زعلانه اني معرفتش اجبلك حاجه حلوه رغم اني عارفه انك كنت مبسوط بيها بس لا بردو مش ده ال انت تستاهله او مش كفايه قصاد ال انت بتعمله ليا دايماً اه السنادي ستيل مش كفايه بردو بس والله حاولت قدر الامكان اني القط اي حاجه بتقول انك عايز تجربها حتى من كلامك عشان اجبلك حاجه عسوله وبردو جت بسيطه ان شاءالله ربنا يديني طولت العمر و السنه الجايه تكون احسن من كده بكتير، انت مش بتذكر قدامي انك عايز حاجه غير نادراً اوي بجد وانا معرفش ف حاجة الرجالة اوي بردو ف كنت بستناك تقول اي حاجة واروح اسرش وادور عليها عشان اعرف اجيبلك ايه وكده وجبت من دماغي وكنت خايفه اوي بجد انك تطلع مش بتستخدم الحاجات دي ده غير اني كنت ناويه اجيب كام حاجة كمان وكلمتك بعدها سالتك عليهم لقيتك بتقولي انه لا يعني وكده ف مجبتش وقولت كويس اني سالتك الاول وبعدين بعت لزياد سالته اجبلك ايه مرتين اول مره البرفيوم ومقاسك فالهودي وطلع ميعرفش وتاني مره كانت الكار تاج ال بتتركب ف باب العربيه وبتنور دي عشان كنت قايلي عليها من زمان وشوفتها وانا بسكرول لقيته بيقولي انك قولتله انها قدمت وكده ف مجبتهاش بردو😂، بالنسبه للهودي بقا ف جبتلك واحد تاني السنادي عشان احساس اني اشوفك لابس حاجه جبتهالك ده بالدنيا والله وببقا مبسوطه فشخ بجد وعلى يدك يعني مش ببطل ضحك لما اكون بكلمك واعرف انك لابس التاني وكمان حسيته من اكتر الحاجات ال ممكن اجبهالك وتعيش معاك فعلاً او تفتكرني بيها اي لبس عموماً بس بحسك بتحب الهوديات اكتر من اي حاجة تانيه فالشتا وكنت قولت قدامي بردو انك عايز تجيب واحد نفس لون الدريس بتاعي وكنت خايفه موت تجيبه قبل م اجيبه عشان كده قولتلك لا استني شويه ونزلت مع العيال لفيت لحد م جبته وكنت حاسه بانجاز والله😂😭، المهم يعني اني بحبك جداً بجد بحبك وبحب وجودك وضحكتك وريحتك وبحب امشي جمبك وبحب فرق الطول مبينا اوي وبحبنا عموماً مع بعض وبحب اقعد معاك ف اي حته انشاله لو فالشارع وبحب اكل معاك وبحب اكتر اكلك بايدي بحسك ابني كده وال هو لازم ابقا موجوده عشانك دايماً واخلي بالي منك ع طول واعملك حاجات كتير كتير بجد يارب نتجوز عشان اعملك كل حاجه حلوه عايزه اعملهالك كمان بحب ابوسك واحضنك جداااا (حاجات مينفعش اقول ان بحبها بس انا بحبها) يعني بحب ابقا قريبه منك عامةً مش قادره اقولك انا ببقا مرتاحه قد ايه وانت حواليا وطول م انا بعيده عنك مش مرتاحه ابداً والله مش ببطل تفكير او بهدى اصلا غير لما بشوفك حتى هتلاقيني بسكت كتير وانا معاك من كتر م انا فعلاً مرتاحه وحاسه بالامان وال هو خدو مني اي حاجه بس سيبوني معاه ساعه كمان حتى حقيقي بحب نفسي وانا معاك اوي ربنا يديمك ف حياتي يارب، ان ذا اند بقا عايزه اقولك اني مبسوطه اوي ان احنا مع بعض النهارده (مهو اصل انت مش هتقرا الكلام ده غير وانا معاك ف هيبقا النهارده) وهابي بيرث داي يبسبوسه وكل سنه وانت ف حياتي يحياتي هنونه مش متخيله نفسها ف الدنيا دي من غيرك والله كانت كل حاجة هتبقا صعبه بجد كل سنه وانت اغلى الناس واقربهم لقلبي وان والله والله وحياتك عندي اني م عندي اغلى منك انت بالدنيا كلها وقولتلك قبل كده انك مالي كل الاماكن الفاضيه ف قلبي ده غير انك ليك مكان لوحدك اصلا عمر م حد مهما حاول هيوصله ربنا يخليك ليا ويديم حبنا وقربنا لاخر العمر وكل سنه وانت نورعين هنونه ي اغلى مودي<span class="emoji-end">❣️</span></p>
+            </div>
+
+            <p class="letter-signature-cap">WITH ALL MY LOVE, HANONA ♡</p>
+          </article>
+        </div>
+      </div>
+
+      <p class="footer-note">عقبال كل سنه يبسبوسه <span class="emoji-end">♡</span></p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const CORRECT_PASSWORDS = ["1712"];
+
+      const lockScreen = document.getElementById("lock-screen");
+      const unlockForm = document.getElementById("unlock-form");
+      const passwordInput = document.getElementById("password-input");
+      const togglePasswordBtn = document.getElementById("toggle-password");
+      const errorMsg = document.getElementById("error-msg");
+
+      const mainContent = document.getElementById("main-content");
+      const heroTitle = document.getElementById("hero-title");
+      const envelopeCard = document.getElementById("envelope-card");
+      const tapLabel = document.getElementById("tap-label");
+      const letterCollapse = document.getElementById("letter-collapse");
+      const closeLetterBtn = document.getElementById("close-letter-btn");
+      const heartsLayer = document.getElementById("hearts-layer");
+
+      let isLetterOpen = false;
+      let heartsStarted = false;
+
+      function spawnHeart() {
+        if (document.hidden) return;
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = Math.random() > 0.35 ? "♡" : "♥";
+
+        const size = (12 + Math.random() * 14).toFixed(1);
+        const left = (Math.random() * 96 + 2).toFixed(1);
+        const duration = (7 + Math.random() * 6).toFixed(2);
+        const drift = ((Math.random() - 0.5) * 70).toFixed(0) + "px";
+        const rot = ((Math.random() - 0.5) * 40).toFixed(0) + "deg";
+        const maxOp = (0.22 + Math.random() * 0.35).toFixed(2);
+
+        heart.style.left = left + "%";
+        heart.style.fontSize = size + "px";
+        heart.style.animationDuration = duration + "s";
+        heart.style.setProperty("--drift", drift);
+        heart.style.setProperty("--rot", rot);
+        heart.style.setProperty("--max-op", maxOp);
+
+        heartsLayer.appendChild(heart);
+
+        heart.addEventListener(
+          "animationend",
+          function () {
+            heart.remove();
+          },
+          { once: true }
+        );
+      }
+
+      function startFloatingHearts() {
+        if (heartsStarted) return;
+        heartsStarted = true;
+        for (let i = 0; i < 6; i++) {
+          setTimeout(spawnHeart, i * 450);
+        }
+        setInterval(spawnHeart, 950);
+      }
+
+      function animateHeroTitle() {
+        const text = "Happy Birthday ya Habibi ♡";
+        heroTitle.innerHTML = "";
+        let idx = 0;
+
+        for (const ch of text) {
+          const span = document.createElement("span");
+          span.className = "type-char";
+          span.textContent = ch === " " ? " " : ch;
+          heroTitle.appendChild(span);
+
+          const delay = 120 + idx * 45;
+          setTimeout(() => {
+            span.classList.add("shown");
+          }, delay);
+
+          idx++;
+        }
+      }
+
+      function syncEyeIcon() {
+        const isShown = passwordInput.type === "text";
+        togglePasswordBtn.classList.toggle("is-visible", isShown);
+        togglePasswordBtn.setAttribute(
+          "aria-label",
+          isShown ? "Hide password" : "Show password"
+        );
+      }
+
+      togglePasswordBtn.addEventListener("click", () => {
+        passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+        syncEyeIcon();
+      });
+
+      syncEyeIcon();
+
+      function revealBirthdayPage() {
+        lockScreen.classList.add("hidden-screen");
+        mainContent.classList.add("active");
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            mainContent.classList.add("visible");
+            animateHeroTitle();
+          });
+        });
+      }
+
+      unlockForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = passwordInput.value.trim();
+
+        if (CORRECT_PASSWORDS.includes(val)) {
+          errorMsg.classList.remove("visible");
+          revealBirthdayPage();
+        } else {
+          errorMsg.classList.add("visible");
+          lockScreen.classList.remove("shake");
+          void lockScreen.offsetWidth;
+          lockScreen.classList.add("shake");
+          passwordInput.value = "";
+          passwordInput.focus();
+        }
+      });
+
+      function setLetterState(open) {
+        isLetterOpen = open;
+        envelopeCard.classList.toggle("is-open", open);
+        envelopeCard.setAttribute("aria-expanded", String(open));
+        letterCollapse.classList.toggle("open", open);
+        letterCollapse.setAttribute("aria-hidden", String(!open));
+        tapLabel.textContent = open
+          ? "Your letter is open (tap to close)"
+          : "Open your letter";
+
+        if (open) {
+          setTimeout(() => {
+            letterCollapse.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 220);
+        }
+      }
+
+      envelopeCard.addEventListener("click", () => {
+        setLetterState(!isLetterOpen);
+      });
+
+      envelopeCard.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setLetterState(!isLetterOpen);
+        }
+      });
+
+      closeLetterBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setLetterState(false);
+      });
+
+      startFloatingHearts();
+    })();
+  </script>
+</body>
+</html>
